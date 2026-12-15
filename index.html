@@ -1,13 +1,152 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>w3-final-src</title>
+    <title>Accueil | Issé</title>
+    <script>
+      var theme = localStorage.getItem('theme')
+      if (theme) document.documentElement.setAttribute('data-theme', theme)
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <div class="navbar bg-base-200">
+        <div class="flex-1">
+          <a
+            href="./index.html"
+            class="flex items-center gap-2 text-xl font-bold"
+          >
+            <img
+              src="./src/assets/images/logo_issé.png"
+              alt="Logo"
+              class="h-10"
+            />
+            Issé
+          </a>
+        </div>
+        <ul class="menu menu-horizontal gap-1">
+          <li><a href="./index.html">Accueil</a></li>
+          <li><a href="./jeu.html">Jeu</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+        <label
+          class="swap swap-rotate btn btn-ghost btn-circle"
+          aria-label="Changer le thème"
+        >
+          <input type="checkbox" class="theme-controller" value="dark" />
+          <span class="swap-off text-xl"><span class="icon-sun"></span></span>
+          <span class="swap-on text-xl"><span class="icon-moon"></span></span>
+        </label>
+        <button
+          id="btn-son"
+          type="button"
+          class="swap swap-rotate btn btn-ghost btn-circle"
+          aria-label="Activer ou couper le son"
+          aria-pressed="false"
+        >
+          <span class="swap-off text-xl"
+            ><span class="icon-volume-x"></span
+          ></span>
+          <span class="swap-on text-xl"
+            ><span class="icon-volume-2"></span
+          ></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Titre de la page -->
+      <h1 class="text-4xl font-bold p-8">Accueil</h1>
+
+
+      <!-- Section hero -->
+
+      <!-- Ne pas oublier de faire un edit de gameplay du jeu comme background, il est important de suivre les formats de fichier demander par le prof pour ne pas rendre le site wev trop lourd -->
+      <div class="hero bg-base-200 min-h-screen">
+        <div class="hero-content text-center">
+          <div class="max-w-md">
+            <h1 class="text-5xl font-bold">Issé</h1>
+            <p class="py-6">
+              Un speedrun qui vous attends
+            </p>
+            <button class="btn btn-primary">Commencez à jouer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section de lancement  -->
+      <div class="">
+        <ul class="list bg-base-100 rounded-box shadow-md">
+          <li class="p-4 pb-2 text-xl font-bold opacity-60 tracking-wide">
+            Lancement
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">01</div>
+
+            <div class="list-col-grow">
+              <div>Date de sortie</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                10 décembre 2026
+              </div>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">02</div>
+
+            <div class="list-col-grow">
+              <div>Platforme</div>
+              <div class="text-xs uppercase font-semibold opacity-60">PC</div>
+            </div>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">03</div>
+            <div class="list-col-grow">
+              <div>Issé</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                Appuyer sur le boutton pour jouer au jeu
+              </div>
+            </div>
+            <a
+              href="https://kinjeky.itch.io/isse"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-square btn-ghost"
+            >
+              <svg
+                aria-label="Play"
+                class="size-[1.2em]"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <g
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path d="M6 3L20 12 6 21 6 3z"></path>
+                </g>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="footer footer-center bg-base-200 p-4 text-sm">
+      <p>
+        Projet étudiant réalisé par Nanthapricha Beaulieu, Techniques
+        d'intégration multimédia, Collège Montmorency. Ce projet n'est pas
+        affilié aux détenteurs des droits.
+      </p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

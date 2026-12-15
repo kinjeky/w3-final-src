@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Issé</title>
+    <script>
+      var theme = localStorage.getItem('theme')
+      if (theme) document.documentElement.setAttribute('data-theme', theme)
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="navbar bg-base-200">
+        <div class="flex-1">
+          <a href="./index.html" class="flex items-center gap-2 text-xl font-bold">
+            <!-- Remplacer par le logo du jeu : <img src="./src/assets/images/logo.png" alt="Logo" class="h-10" /> -->
+            <img src="./src/assets/images/logo_issé.png" alt="Logo" class="h-10" />
+            Issé
+          </a>
+        </div>
+        <ul class="menu menu-horizontal gap-1">
+          <li><a href="./index.html">Accueil</a></li>
+          <li><a href="./jeu.html">Jeu</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+        <label class="swap swap-rotate btn btn-ghost btn-circle" aria-label="Changer le thème">
+          <input type="checkbox" class="theme-controller" value="dark" />
+          <span class="swap-off text-xl"><span class="icon-sun"></span></span>
+          <span class="swap-on text-xl"><span class="icon-moon"></span></span>
+        </label>
+        <button id="btn-son" type="button" class="swap swap-rotate btn btn-ghost btn-circle" aria-label="Activer ou couper le son" aria-pressed="false">
+          <span class="swap-off text-xl"><span class="icon-volume-x"></span></span>
+          <span class="swap-on text-xl"><span class="icon-volume-2"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Titre de la page -->
+      <h1 class="text-4xl font-bold p-8">Contact</h1>
+
+
+      <!-- Formulaire de contact ou d'inscription à l'inforlettre avec les styles daisyUI pour les éléments de formulaire -->
+
+
+      <!-- Envoi de courriel par GSAP -->
+
+
+      
+    </main>
+
+    <footer class="footer footer-center bg-base-200 p-4 text-sm">
+      <p>Projet étudiant réalisé par Nanthapricha Beaulieu, Techniques d'intégration multimédia, Collège Montmorency. Ce projet n'est pas affilié aux détenteurs des droits.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

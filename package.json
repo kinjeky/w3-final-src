@@ -9,9 +9,14 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@vitejs/devtools": "^0.8.3",
-    "@vitejs/devtools-rolldown": "^0.8.3",
-    "@vitejs/devtools-vite": "^0.8.3",
-    "vite": "^8.4.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource/orbitron": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lucide-static": "^1.92.0"
   }
 }
