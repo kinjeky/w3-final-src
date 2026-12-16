@@ -1,6 +1,7 @@
 import './style.css'
 import { gsapAnimations } from './gsap.js'
 import { barbaInit } from './barba.js'
+import { initEmailForm } from './contact.js'
 
 gsapAnimations()
 
@@ -12,8 +13,40 @@ function updateActiveNav() {
   })
 }
 
-updateActiveNav()
-barbaInit(updateActiveNav)
+function initConfirmableForm(formId, successId) {
+  const form = document.getElementById(formId)
+  if (!form) return
+
+  const fieldset = form.querySelector('fieldset')
+  const buttons = form.querySelectorAll('button')
+  const successMessage = document.getElementById(successId)
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    if (!form.checkValidity()) return
+
+    if (fieldset) fieldset.disabled = true
+    buttons.forEach((button) => (button.disabled = true))
+    successMessage?.classList.remove('hidden')
+
+    setTimeout(() => {
+      if (fieldset) fieldset.disabled = false
+      buttons.forEach((button) => (button.disabled = false))
+      successMessage?.classList.add('hidden')
+      form.reset()
+    }, 3000)
+  })
+}
+
+function onPageReady() {
+  updateActiveNav()
+  initConfirmableForm('contact-form', 'contact-form-success')
+  initConfirmableForm('team-form', 'team-form-success')
+  initEmailForm()
+}
+
+onPageReady()
+barbaInit(onPageReady)
 
 const btnSon = document.getElementById('btn-son')
 btnSon?.addEventListener('click', () => {
