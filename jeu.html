@@ -30,7 +30,7 @@
           </div>
           <a href="./index.html" class="btn btn-ghost text-xl gap-2">
             <img
-              src="./src/assets/images/logo_issé.png"
+              src="./src/assets/images/logo_isse_small.webp"
               alt="Logo"
               class="h-10"
             />
@@ -76,7 +76,11 @@
       <h1 class="text-4xl font-bold p-8">Jeu</h1>
 
       <!-- Concept du jeu -->
-      <div class="hero min-h-screen">
+      <div class="hero min-h-screen relative">
+        <video autoplay muted loop playsinline class="absolute inset-0 size-full object-cover">
+          <source src="./src/assets/videos/background_video_web03_TPF_light.webm" type="video/webm">
+        </video>
+        <div class="absolute inset-0 bg-base-100/40 backdrop-blur-md"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content text-neutral-content text-center">
           <div class="max-w-md">
@@ -94,19 +98,105 @@
           </div>
         </div>
       </div>
+      
+
+
+      <!-- L'univers du jeu -->
+      <div class="flex justify-center p-12">
+        <div class="card lg:card-side bg-base-100 shadow-sm">
+          <figure class="lg:w-1/2">
+            <img
+              src="./src/assets/images/isse_menu.webp"
+              alt="Album" />
+          </figure>
+          <div class="card-body lg:w-1/2">
+            <h2 class="card-title">L'univers de Issé</h2>
+            <p class="text-sm">Une personne se promène rentre chez lui après avoir été forcé de rester au travail pour pourvoir finir son projet à temps. Il vit une vie misérable et souhaite pouvoir faire quelque chose de plus excitant un jour. Quand celui-ci traverse une rue sombre sans trop regarder, un camion le frappe de côté de plein fouet et la dernière chose qu’il voit est une personne qui lui demande s’il va bien. Quand notre personnage principal ouvre les yeux il se retouve dans un nouveau monde similaire à l’un de ses jeux vidéo qu’il jouait quand il était plus jeune. Une voix dans sa tête lui dit que si il veut sortir de ce monde il va devoir s’adapter et vite.</p>
+          </div>
+        </div>
+    </div>
+
 
       <!-- Parcours du joueur -->
-       <div class="flex items-center justify-center max-w-full">
-        <figure class="hover-gallery ">
-          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-1.webp" />
-          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-2.webp" />
-          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-3.webp" />
-          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-4.webp" />
-        </figure>
+      <h2 class="text-5xl flex justify-center p-8">Parcour du joueur</h2>
+      <!-- Niveau-01 -->
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-5xl flex items-center justify-center p-4">Niveau-01</h2>
+        <img src="./src/assets/images/niveau01_01.webp" alt="" class="w-full niveau-image" loading="lazy">
+
+      </div>
+
+      <!-- Niveau-02 -->
+      <h2 class="text-5xl flex items-center justify-center p-4">Niveau-02</h2>
+      <div class="flex justify-center">
+      <div class="carousel w-full max-w-2xl niveau-image">
+        <div id="n2-slide1" class="carousel-item relative w-full">
+          <img
+            alt="Tailwind CSS slide example"
+            src="./src/assets/images/niveau02_01.webp"
+            class="w-full"
+            loading="lazy" />
+          <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
+            <a href="#n2-slide2" class="btn btn-circle">❮</a>
+            <a href="#n2-slide2" class="btn btn-circle">❯</a>
+          </div>
+        </div>
+        <div id="n2-slide2" class="carousel-item relative w-full">
+          <img
+            alt="Tailwind CSS slide example"
+            src="./src/assets/images/niveau02_02.webp"
+            class="w-full"
+            loading="lazy" />
+          <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
+            <a href="#n2-slide1" class="btn btn-circle">❮</a>
+            <a href="#n2-slide1" class="btn btn-circle">❯</a>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- Niveau-03 -->
+     <h2 class="text-5xl flex items-center justify-center p-4">Niveau-03</h2>
+      <div class="flex justify-center">
+      <div class="carousel w-full max-w-2xl niveau-image">
+        <div id="n3-slide1" class="carousel-item relative w-full">
+          <img
+            alt="Tailwind CSS slide example"
+            src="./src/assets/images/niveau03_01.webp"
+            class="w-full"
+            loading="lazy" />
+          <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
+            <a href="#n3-slide3" class="btn btn-circle">❮</a>
+            <a href="#n3-slide2" class="btn btn-circle">❯</a>
+          </div>
+        </div>
+        <div id="n3-slide2" class="carousel-item relative w-full">
+          <img
+            alt="Tailwind CSS slide example"
+            src="./src/assets/images/niveau03_02.webp"
+            class="w-full"
+            loading="lazy" />
+          <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
+            <a href="#n3-slide1" class="btn btn-circle">❮</a>
+            <a href="#n3-slide3" class="btn btn-circle">❯</a>
+          </div>
+        </div>
+        <div id="n3-slide3" class="carousel-item relative w-full">
+          <img
+            alt="Tailwind CSS slide example"
+            src="./src/assets/images/niveau03_03.webp"
+            class="w-full"
+            loading="lazy" />
+          <div class="absolute left-5 right-5 top-1/2 flex -translate-y-1/2 transform justify-between">
+            <a href="#n3-slide2" class="btn btn-circle">❮</a>
+            <a href="#n3-slide1" class="btn btn-circle">❯</a>
+          </div>
+        </div>
+      </div>
       </div>
 
       <!-- Les contrôles -->
-       <div class="">
+       <div class="p-12">
         <ul class="list bg-base-100 rounded-box shadow-md">
           <li class="p-4 text-xl font-bold opacity-60 tracking-wide">
             Contrôle
@@ -167,7 +257,7 @@
                 Majuscule
               </div>
             </div>
-            <span class="text-2xl opacity-60 flex items-center"><span class="icon-footprints"></span></span>
+            <span class="text-2xl opacity-60 flex items-center"><span class="icon-arrow-big-up"></span></span>
           </li>
         </ul>
       </div>

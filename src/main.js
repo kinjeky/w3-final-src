@@ -3,8 +3,6 @@ import { gsapAnimations } from './gsap.js'
 import { barbaInit } from './barba.js'
 import { initEmailForm } from './contact.js'
 
-gsapAnimations()
-
 function updateActiveNav() {
   const currentPage = location.pathname.split('/').pop() || 'index.html'
   document.querySelectorAll('.menu a[href]').forEach((link) => {
@@ -38,11 +36,23 @@ function initConfirmableForm(formId, successId) {
   })
 }
 
+function initCarouselLinks() {
+  document.querySelectorAll('.carousel a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+      const target = document.getElementById(link.getAttribute('href').slice(1))
+      target?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' })
+    })
+  })
+}
+
 function onPageReady() {
   updateActiveNav()
   initConfirmableForm('contact-form', 'contact-form-success')
   initConfirmableForm('team-form', 'team-form-success')
   initEmailForm()
+  initCarouselLinks()
+  gsapAnimations()
 }
 
 onPageReady()

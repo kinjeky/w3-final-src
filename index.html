@@ -30,7 +30,7 @@
           </div>
           <a href="./index.html" class="btn btn-ghost text-xl gap-2">
             <img
-              src="./src/assets/images/logo_issé.png"
+              src="./src/assets/images/logo_isse_small.webp"
               alt="Logo"
               class="h-10"
             />
@@ -79,7 +79,11 @@
       <!-- Section hero -->
 
       <!-- Ne pas oublier de faire un edit de gameplay du jeu comme background, il est important de suivre les formats de fichier demandés par le prof pour ne pas rendre le site web trop lourd -->
-      <div class="hero bg-base-200 min-h-screen">
+      <div class="hero bg-base-200 min-h-screen relative">
+        <video autoplay muted loop playsinline class="absolute inset-0 size-full object-cover">
+          <source src="./src/assets/videos/background_video_web03_TPF_light.webm" type="video/webm">
+        </video>
+        <div class="absolute inset-0 bg-base-100/40 backdrop-blur-md"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content text-center">
           <div class="max-w-md">
