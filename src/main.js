@@ -1,7 +1,19 @@
 import './style.css'
 import { gsapAnimations } from './gsap.js'
+import { barbaInit } from './barba.js'
 
 gsapAnimations()
+
+function updateActiveNav() {
+  const currentPage = location.pathname.split('/').pop() || 'index.html'
+  document.querySelectorAll('.menu a[href]').forEach((link) => {
+    const linkPage = link.getAttribute('href').replace('./', '')
+    link.classList.toggle('menu-active', linkPage === currentPage)
+  })
+}
+
+updateActiveNav()
+barbaInit(updateActiveNav)
 
 const btnSon = document.getElementById('btn-son')
 btnSon?.addEventListener('click', () => {

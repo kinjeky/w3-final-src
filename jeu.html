@@ -6,58 +6,188 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeu | Issé</title>
     <script>
-      var theme = localStorage.getItem('theme')
-      if (theme) document.documentElement.setAttribute('data-theme', theme)
+      var theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.setAttribute("data-theme", theme);
     </script>
   </head>
   <body>
+    <div data-barba="wrapper">
     <header>
       <div class="navbar bg-base-200">
-        <div class="flex-1">
-          <a href="./index.html" class="flex items-center gap-2 text-xl font-bold">
-            <img src="./src/assets/images/logo_issé.png" alt="Logo" class="h-10" />
+        <div class="navbar-start">
+          <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+              <span class="text-xl"><span class="icon-menu"></span></span>
+            </div>
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content bg-base-200 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
+              <li><a href="./index.html">Accueil</a></li>
+              <li><a href="./jeu.html">Jeu</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <a href="./index.html" class="btn btn-ghost text-xl gap-2">
+            <img
+              src="./src/assets/images/logo_issé.png"
+              alt="Logo"
+              class="h-10"
+            />
             Issé
           </a>
         </div>
-        <ul class="menu menu-horizontal gap-1">
-          <li><a href="./index.html">Accueil</a></li>
-          <li><a href="./jeu.html">Jeu</a></li>
-          <li><a href="./contact.html">Contact</a></li>
-        </ul>
-        <label class="swap swap-rotate btn btn-ghost btn-circle" aria-label="Changer le thème">
-          <input type="checkbox" class="theme-controller" value="dark" />
-          <span class="swap-off text-xl"><span class="icon-sun"></span></span>
-          <span class="swap-on text-xl"><span class="icon-moon"></span></span>
-        </label>
-        <button id="btn-son" type="button" class="swap swap-rotate btn btn-ghost btn-circle" aria-label="Activer ou couper le son" aria-pressed="false">
-          <span class="swap-off text-xl"><span class="icon-volume-x"></span></span>
-          <span class="swap-on text-xl"><span class="icon-volume-2"></span></span>
-        </button>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li><a href="./index.html">Accueil</a></li>
+            <li><a href="./jeu.html">Jeu</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="navbar-end gap-1">
+          <label
+            class="swap swap-rotate btn btn-ghost btn-circle"
+            aria-label="Changer le thème"
+          >
+            <input type="checkbox" class="theme-controller" value="dark" />
+            <span class="swap-off text-xl"><span class="icon-sun"></span></span>
+            <span class="swap-on text-xl"><span class="icon-moon"></span></span>
+          </label>
+          <button
+            id="btn-son"
+            type="button"
+            class="swap swap-rotate btn btn-ghost btn-circle"
+            aria-label="Activer ou couper le son"
+            aria-pressed="false"
+          >
+            <span class="swap-off text-xl"
+              ><span class="icon-volume-x"></span
+            ></span>
+            <span class="swap-on text-xl"
+              ><span class="icon-volume-2"></span
+            ></span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main>
+    <main data-barba="container" data-barba-namespace="jeu">
       <!-- Titre de la page -->
       <h1 class="text-4xl font-bold p-8">Jeu</h1>
 
       <!-- Concept du jeu -->
-      
+      <div
+        class="hero min-h-screen"
+        style="
+          background-image: <!-- Mettre une image de fond ici -->;
+        "
+      >
+        <div class="hero-overlay"></div>
+        <div class="hero-content text-neutral-content text-center">
+          <div class="max-w-md">
+            <h1 class="mb-5 text-5xl font-bold">Concept du jeu</h1>
+            <p class="mb-5">
+              Issé est un jeu FPS et un jeu de speedrun. Le but du jeu est de finir les trois niveaux le plus rapidement possible.
+            </p>
+            <a
+                href="https://kinjeky.itch.io/isse"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+                >Commencez à jouer</a
+              >
+          </div>
+        </div>
+      </div>
 
       <!-- Parcour du joueur -->
-
+       <div class="flex items-center justify-center max-w-full">
+        <figure class="hover-gallery ">
+          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-1.webp" />
+          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-2.webp" />
+          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-3.webp" />
+          <img alt="Tailwind CSS image hover gallery" src="https://img.daisyui.com/images/stock/daisyui-hat-4.webp" />
+        </figure>
+      </div>
 
       <!-- Les contrôles -->
+       <div class="">
+        <ul class="list bg-base-100 rounded-box shadow-md">
+          <li class="p-4 text-xl font-bold opacity-60 tracking-wide">
+            Contrôle
+          </li>
 
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">01</div>
+
+            <div class="list-col-grow">
+              <div>Mouvement</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                WASD
+              </div>
+            </div>
+            <span class="flex items-center gap-1 text-2xl opacity-60">
+              <span class="icon-arrow-up"></span><span class="icon-arrow-left"></span><span class="icon-arrow-down"></span><span class="icon-arrow-right"></span>
+            </span>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">02</div>
+
+            <div class="list-col-grow">
+              <div>Saut</div>
+              <div class="text-xs uppercase font-semibold opacity-60">Barre d'espace</div>
+            </div>
+            <span class="text-2xl opacity-60 flex items-center"><span class="icon-space"></span></span>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">03</div>
+            <div class="list-col-grow">
+              <div>Tirer</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                Click gauche
+              </div>
+            </div>
+            <span class="text-2xl opacity-60 flex items-center"><span class="icon-mouse-left"></span></span>
+          </li>
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">04</div>
+            <div class="list-col-grow">
+              <div>Dasher</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                Click droit
+              </div>
+            </div>
+            <span class="text-2xl opacity-60 flex items-center"><span class="icon-mouse-right"></span></span>
+          </li>
+
+
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">05</div>
+            <div class="list-col-grow">
+              <div>Courir</div>
+              <div class="text-xs uppercase font-semibold opacity-60">
+                Majuscule
+              </div>
+            </div>
+            <span class="text-2xl opacity-60 flex items-center"><span class="icon-footprints"></span></span>
+          </li>
+        </ul>
+      </div>
 
       <!-- La touche supplémentaire requis par le prof -->
-
-
-  
     </main>
 
     <footer class="footer footer-center bg-base-200 p-4 text-sm">
-      <p>Projet étudiant réalisé par Nanthapricha Beaulieu, Techniques d'intégration multimédia, Collège Montmorency. Ce projet n'est pas affilié aux détenteurs des droits.</p>
+      <p>
+        Projet étudiant réalisé par Nanthapricha Beaulieu, Techniques
+        d'intégration multimédia, Collège Montmorency. Ce projet n'est pas
+        affilié aux détenteurs des droits.
+      </p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
