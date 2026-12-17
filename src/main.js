@@ -67,6 +67,8 @@ barbaInit(onPageReady)
 
 const btnSon = document.getElementById('btn-son')
 const musique = document.getElementById('musique')
+const sonClic = document.getElementById('son-clic')
+if (sonClic) sonClic.volume = 0.2
 if (musique) {
   musique.volume = 0.4
   musique.play().catch(() => {})
@@ -79,6 +81,11 @@ btnSon?.addEventListener('click', () => {
   if (musique) {
     musique.muted = !isActive
     musique.play().catch(() => {})
+  }
+
+  if (sonClic) {
+    sonClic.currentTime = 0
+    sonClic.play().catch(() => {})
   }
 })
 
@@ -118,3 +125,11 @@ function animationKinjeky() {
     .to("#kj-point-i", { scale: 0, duration: 0.3 }, "retour+=2.3")
     .to("#kj-bille", { scale: 0, duration: 0.3, ease: "back.in(3)" }, "retour+=3")
 }
+
+const clic = document.querySelector("#son-clic")
+document.querySelectorAll(".btn").forEach((bouton) => {
+  bouton.addEventListener("click", () => {
+    clic.currentTime = 0   // restart if clicked again quickly
+    clic.play()
+  })
+})
