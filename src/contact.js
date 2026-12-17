@@ -4,10 +4,10 @@ export function initEmailForm() {
   const formulaire = document.querySelector('#formulaire-contact')
   if (!formulaire) return
 
-  emailjs.init({ publicKey: 'VOTRE_PUBLIC_KEY' })
+  emailjs.init({ publicKey: 'IKD4M33DRXD1wOQFs' })
 
-  const SERVICE_ID = 'service_xxx'
-  const TEMPLATE_ID = 'template_xxx'
+  const SERVICE_ID = 'service_6zu0rxi'
+  const TEMPLATE_ID = 'template_axxxtuj'
 
   const bouton = formulaire.querySelector("button[type='submit']")
   const retour = document.querySelector('#retour-envoi')
@@ -20,6 +20,7 @@ export function initEmailForm() {
       mon_sujet: formulaire.sujet.value, // <input name="sujet">
       mon_message: formulaire.message.value, // <textarea name="message">
       email: formulaire.courriel.value, // <input name="courriel">
+      name: formulaire.nom.value, // <input name="nom">
     }
 
     emailjs
