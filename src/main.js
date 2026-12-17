@@ -3,6 +3,10 @@ import { gsapAnimations } from './gsap.js'
 import { barbaInit } from './barba.js'
 import { initEmailForm } from './contact.js'
 import { radarTemps } from './chart.js'
+import gsap from "gsap"
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import { MotionPathPlugin } from "gsap/MotionPathPlugin"
+gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin)
 
 function updateActiveNav() {
   const currentPage = location.pathname.split('/').pop() || 'index.html'
@@ -55,6 +59,7 @@ function onPageReady() {
   initCarouselLinks()
   gsapAnimations()
   radarTemps()
+  animationKinjeky()
 }
 
 onPageReady()
@@ -85,4 +90,31 @@ if (themeController) {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('theme', theme)
   })
+}
+
+function animationKinjeky() {
+  if (!document.querySelector("#kinjeky")) return
+
+  const chemin = (debut, fin) => ({
+    path: "#kj-trace", align: "#kj-trace", alignOrigin: [0.5, 0.5], start: debut, end: fin,
+  })
+
+  gsap.set("#kj-trace", { drawSVG: "0% 0%" })
+  gsap.set("#kj-bille", { scale: 0, transformOrigin: "50% 50%", motionPath: chemin(0, 0) })
+  gsap.set(".kj-point", { scale: 0, transformOrigin: "50% 50%" })
+
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8 })
+  tl.to("#kj-bille", { scale: 1, duration: 0.4, ease: "back.out(3)" })
+    .addLabel("aller")
+    .to("#kj-bille", { motionPath: chemin(0, 1), duration: 5, ease: "none" }, "aller")
+    .to("#kj-trace", { drawSVG: "0% 100%", duration: 5, ease: "none" }, "aller")
+    .to("#kj-point-i", { scale: 1, duration: 0.4, ease: "back.out(3)" }, "aller+=1.15")
+    .to("#kj-point-j", { scale: 1, duration: 0.4, ease: "back.out(3)" }, "aller+=2.33")
+    .to("#kj-bille", { scale: 2, duration: 0.2, yoyo: true, repeat: 1 }, "aller+=5")
+    .addLabel("retour", "aller+=5.4")
+    .to("#kj-bille", { motionPath: chemin(1, 0), duration: 3, ease: "none" }, "retour")
+    .to("#kj-trace", { drawSVG: "0% 0%", duration: 3, ease: "none" }, "retour")
+    .to("#kj-point-j", { scale: 0, duration: 0.3 }, "retour+=1.6")
+    .to("#kj-point-i", { scale: 0, duration: 0.3 }, "retour+=2.3")
+    .to("#kj-bille", { scale: 0, duration: 0.3, ease: "back.in(3)" }, "retour+=3")
 }
