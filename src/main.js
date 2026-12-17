@@ -61,9 +61,20 @@ onPageReady()
 barbaInit(onPageReady)
 
 const btnSon = document.getElementById('btn-son')
+const musique = document.getElementById('musique')
+if (musique) {
+  musique.volume = 0.4
+  musique.play().catch(() => {})
+}
+
 btnSon?.addEventListener('click', () => {
   const isActive = btnSon.classList.toggle('swap-active')
   btnSon.setAttribute('aria-pressed', isActive)
+
+  if (musique) {
+    musique.muted = !isActive
+    musique.play().catch(() => {})
+  }
 })
 
 const themeController = document.querySelector('.theme-controller')

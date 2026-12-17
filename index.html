@@ -71,6 +71,11 @@
       </div>
     </header>
 
+    <audio id="musique" loop autoplay muted preload="auto">
+      <source src="./src/assets/audio/background_music.opus.ogg" type="audio/ogg; codecs=opus">
+      <source src="./src/assets/audio/background_music.mp3" type="audio/mpeg">
+    </audio>
+
     <main data-barba="container" data-barba-namespace="accueil">
       <!-- Titre de la page -->
       <h1 class="text-4xl font-bold p-8">Accueil</h1>
@@ -104,7 +109,7 @@
 
       <!-- Section de lancement  -->
       <div class="">
-        <ul class="list bg-base-100 rounded-box shadow-md">
+        <ul id="lancement" class="list bg-base-100 rounded-box shadow-md">
           <li class="p-4 text-xl font-bold opacity-60 tracking-wide">
             Lancement
           </li>
