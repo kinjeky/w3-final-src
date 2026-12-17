@@ -2,6 +2,7 @@ import './style.css'
 import { gsapAnimations } from './gsap.js'
 import { barbaInit } from './barba.js'
 import { initEmailForm } from './contact.js'
+import { radarTemps } from './chart.js'
 
 function updateActiveNav() {
   const currentPage = location.pathname.split('/').pop() || 'index.html'
@@ -53,6 +54,7 @@ function onPageReady() {
   initEmailForm()
   initCarouselLinks()
   gsapAnimations()
+  radarTemps()
 }
 
 onPageReady()
