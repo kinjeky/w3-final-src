@@ -6,7 +6,8 @@ import { radarTemps } from './chart.js'
 import gsap from "gsap"
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
 import { MotionPathPlugin } from "gsap/MotionPathPlugin"
-gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin)
+import { TextPlugin } from "gsap/TextPlugin"
+gsap.registerPlugin(DrawSVGPlugin, MotionPathPlugin, TextPlugin)
 
 function updateActiveNav() {
   const currentPage = location.pathname.split('/').pop() || 'index.html'
@@ -60,6 +61,18 @@ function onPageReady() {
   gsapAnimations()
   radarTemps()
   animationKinjeky()
+  animationMachineAEcrire()
+}
+
+function animationMachineAEcrire() {
+  const texte = document.querySelector('#hero-texte')
+  if (!texte) return
+
+  gsap.to(texte, {
+    duration: 2,
+    text: 'Un speedrun qui vous attend',
+    ease: 'none',
+  })
 }
 
 onPageReady()
